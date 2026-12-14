@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybridshell"
+version = "1.0.0"
+description = "Progressive collapse of steel-aluminum hybrid single-layer reticulated shells with physics-informed graph learning"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "torch>=2.1", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+opensees = ["openseespy>=3.5"]
+plot = ["matplotlib>=3.7"]
+test = ["pytest>=7.0"]
+
+[tool.setuptools]
+packages = ["hybridshell"]

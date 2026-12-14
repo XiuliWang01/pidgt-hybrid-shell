@@ -1,0 +1,68 @@
+# Units: m, kN, kN/m^2, kN m, rad
+sections:
+  aluminum: {type: h, h: 0.120, b: 0.080, tw: 0.004, tf: 0.005}   # 6061-T6 H-section
+  steel: {type: chs, d: 0.114, t: 0.004}                           # Q355 hollow section
+
+joints:
+  aluminum:   {k0: 122.0, Mu: 6.5, n: 1.6, theta_u: 0.150, beta: 0.10}
+  transition: {k0: 160.0, Mu: 8.0, n: 1.4, theta_u: 0.120, beta: 0.10}
+  steel_k_ratio: 2.94      # steel-to-aluminum ratio of elastic modulus
+  steel_m_ratio: 1.48      # steel-to-aluminum ratio of strength
+
+loads:
+  dead: 0.6
+  live: 0.5
+  dead_factor: 1.2
+  live_factor: 0.5
+
+analysis:
+  coupling: bi
+  lambda_c: 0.35
+  omega: 2.0
+  max_stages: 12
+  delta_c_ratio: 0.008     # span/125
+  delta_g_ratio: 0.05      # span/20
+  second_order: true
+
+dataset:
+  shell_type: K8
+  spans: [40, 50, 60]
+  rings: {40: 8, 50: 10, 60: 12}
+  rise_to_span: [0.25, 0.20, 0.1667, 0.1429]
+  layouts: [S-A1, S-A2, S-A3]
+  k_factors: [0.6, 1.0, 1.4]
+  per_type: 8
+  split: {train: 76, val: 16, test: 16}
+  seed: 0
+  ood:
+    - {name: OOD-1, shell_type: Schwedler, span: 50, rings: 10, rise_to_span: 0.20, layouts: [S-A2, S-A3], k_factors: [0.6, 1.0]}
+    - {name: OOD-2, shell_type: Lamella, span: 50, rings: 10, rise_to_span: 0.20, layouts: [S-A2, S-A3], k_factors: [0.6, 1.0]}
+    - {name: OOD-3, shell_type: K8, span: 80, rings: 16, rise_to_span: 0.20, layouts: [S-A1, S-A2, S-A3], k_factors: [1.0]}
+
+model:
+  hidden: 192
+  layers: 6
+  heads: 4
+  max_spd: 64
+  global_attention: true
+  damage_gate: true
+  heterogeneous: true
+  path_bias: true
+
+train:
+  epochs: 300
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  lambda_eq: 0.5
+  lambda_en: 0.2
+  lambda_fail: 1.0
+  w1: 20.0
+  w0: 1.0
+  seeds: [0, 1, 2, 3, 4]
+
+uasfp:
+  ensemble: 5
+  tau_p: 0.5
+  omega: 0.08
+  tau_rho: 0.06

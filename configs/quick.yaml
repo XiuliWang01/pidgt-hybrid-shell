@@ -1,0 +1,26 @@
+# Reduced setting for a short end-to-end run on a CPU
+dataset:
+  spans: [40]
+  rings: {40: 8}
+  rise_to_span: [0.20, 0.1429]
+  layouts: [S-A1, S-A2, S-A3]
+  k_factors: [0.6, 1.4]
+  per_type: 4
+  split: {train: 8, val: 2, test: 2}
+  ood:
+    - {name: OOD-1, shell_type: Schwedler, span: 40, rings: 8, rise_to_span: 0.20, layouts: [S-A2], k_factors: [1.0]}
+    - {name: OOD-2, shell_type: Lamella, span: 40, rings: 8, rise_to_span: 0.20, layouts: [S-A2], k_factors: [1.0]}
+
+model:
+  hidden: 64
+  layers: 3
+  heads: 4
+
+train:
+  epochs: 40
+  batch_size: 8
+  lr: 1.0e-3
+  seeds: [0, 1, 2]
+
+uasfp:
+  ensemble: 3
